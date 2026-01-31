@@ -1,4 +1,4 @@
-import { AccountInfo, Connection, PublicKey } from '@solana/web3.js';
+import { AccountInfo, Connection, PublicKey } from '@trezoa/web3.js';
 import { toSvg } from 'jdenticon';
 import fetch from 'cross-fetch';
 import btoa from 'btoa';
@@ -23,7 +23,7 @@ export const getResizedImageUrl = (url, options = { width: 100 }) => {
   }
 
   const optionsString = Object.keys(options).map((item) => `${encodeURIComponent(item)}=${encodeURIComponent(options[item])}`).join(',');
-  return `https://solana-cdn.com/cdn-cgi/image/${optionsString}/${url}`;
+  return `https://trezoa-cdn.com/cdn-cgi/image/${optionsString}/${url}`;
 };
 
 export function decodeProfilePictureAccount (account: AccountInfo<any>): ProfilePictureAccount {

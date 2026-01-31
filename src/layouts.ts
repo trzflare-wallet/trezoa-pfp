@@ -1,4 +1,4 @@
-import * as Borsh from '@project-serum/borsh';
+import * as Borsh from '@trezoa-serum/borsh';
 
 export const ProfilePictureAccountLayout = Borsh.struct([
   Borsh.u8('isInitialized'),

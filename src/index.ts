@@ -5,12 +5,12 @@ import {
   SYSVAR_CLOCK_PUBKEY,
   Transaction,
   TransactionInstruction
-} from '@solana/web3.js';
+} from '@trezoa/web3.js';
 import { generateUrl, getProfilePicturePDA } from './utils';
 import { ProfilePicture, ProfilePictureConfig } from './types';
 import { Buffer } from 'buffer';
 import { pushRequest } from './batchedLoader';
-import { findMetadataPda } from '@metaplex-foundation/js';
+import { findMetadataPda } from '@trezoaplex-foundation/js';
 
 export const PROFILE_PICTURE_PROGRAM = new PublicKey('6UQLqKYWqErHqdsX6WtANQsMmvfKtWNuSSRj6ybg5in3');
 

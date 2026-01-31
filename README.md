@@ -1,18 +1,18 @@
-# @solflare-wallet/pfp
+# @trzflare-wallet/pfp
 
 ## Description
 
-The Solana Profile Picture Protocol allows Solana users to set a single Metaplex-standard NFT as a universal PFP for the Solana blockchain.
+The Trezoa Profile Picture Protocol allows Trezoa users to set a single Trezoaplex-standard NFT as a universal PFP for the Trezoa blockchain.
 
-Individual Solana protocols can use the documentation below both to show PFPs in their FE, and to provide functionality within their own FE to allow users to set a new PFP.
+Individual Trezoa protocols can use the documentation below both to show PFPs in their FE, and to provide functionality within their own FE to allow users to set a new PFP.
 
 ## Example
 
 ```javascript
-import { Connection, PublicKey } from '@solana/web3.js';
-import { getProfilePicture } from '@solflare-wallet/pfp';
+import { Connection, PublicKey } from '@trezoa/web3.js';
+import { getProfilePicture } from '@trzflare-wallet/pfp';
 
-const connection = new Connection('https://api.mainnet-beta.solana.com');
+const connection = new Connection('https://api.mainnet-beta.trezoa.com');
 const walletPubkey = new PublicKey('ES8rZr16f5eAc9PkUcAbafwg5JjEJANbpwu92CF2Cbox');
 
 const { isAvailable, url } = await getProfilePicture(connection, walletPubkey);

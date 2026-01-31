@@ -1,6 +1,6 @@
-import { Commitment, Connection, PublicKey } from '@solana/web3.js';
+import { Commitment, Connection, PublicKey } from '@trezoa/web3.js';
 import { decodeProfilePictureAccount, getParsedMultipleAccountsInfo, getProfilePicturePDA } from './utils';
-import { Metaplex } from '@metaplex-foundation/js';
+import { Trezoaplex } from '@trezoaplex-foundation/js';
 import { ProfilePictureAccount } from './types';
 
 export type ResolveCallback = (value: any) => any;
@@ -109,9 +109,9 @@ async function processRequests (endpoint: string, commitment: Commitment) {
 
     requests = filterResolved(requests);
 
-    const metaplex = Metaplex.make(connection);
+    const trezoaplex = Trezoaplex.make(connection);
 
-    const metadatas = await metaplex.nfts().findAllByMintList({ mints: requests.map((request) => request.profilePictureData!.nftMint) }).run();
+    const metadatas = await trezoaplex.nfts().findAllByMintList({ mints: requests.map((request) => request.profilePictureData!.nftMint) }).run();
 
     for (let i = 0; i < metadatas.length; i++) {
       if (metadatas[i]?.uri) {
@@ -125,7 +125,7 @@ async function processRequests (endpoint: string, commitment: Commitment) {
 
     await Promise.all(requests.map(async (request) => {
       try {
-        const nft = await metaplex.nfts().load({ metadata: request.metadata }).run();
+        const nft = await trezoaplex.nfts().load({ metadata: request.metadata }).run();
 
         if (!nft?.jsonLoaded || !nft?.json) {
           throw new Error('No PFP JSON metadata');
